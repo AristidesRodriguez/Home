@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Energía</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7fa;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #003366;
+      color: #fff;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .container {
+      padding: 1.5rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .card {
+      background: #fff;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    canvas {
+      max-width: 100%;
+      height: 300px !important;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+
+    th, td {
+      padding: 0.75rem;
+      text-align: center;
+      border: 1px solid #ccc;
+    }
+
+    th {
+      background-color: #004080;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Dashboard de Consumo Energético</h1>
+  </header>
+
+  <div class="container">
+    <div class="grid">
+      <div class="card">
+        <h2>Gráfico de Consumo Diario (kWh)</h2>
+        <canvas id="energyChart"></canvas>
+      </div>
+
+      <div class="card">
+        <h2>Variables de Proceso</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Temp. Exterior (°C)</th>
+              <th>Setpoint (°C)</th>
+              <th>Temp. Proceso (°C)</th>
+            </tr>
+          </thead>
+          <tbody id="tableData">
+            <!-- JS insertará datos aquí -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const labels = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
+    const energyData = [120, 135, 150, 110, 145, 160, 130];
+
+    const extTemp = [30, 31, 29, 28, 32, 33, 30];
+    const setpoints = [22, 22, 22, 22, 22, 22, 22];
+    const processTemp = [24, 23, 25, 24, 26, 27, 25];
+
+    // Gráfico
+    const ctx = document.getElementById('energyChart').getContext('2d');
+    const energyChart = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: labels,
+        datasets: [{
+          label: 'Consumo (kWh)',
+          data: energyData,
+          backgroundColor: '#3399ff',
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { display: false },
+          title: {
+            display: false
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true
+          }
+        }
+      }
+    });
+
+    // Tabla
+    const tbody = document.getElementById("tableData");
+    labels.forEach((day, i) => {
+      const row = `
+        <tr>
+          <td>${day}</td>
+          <td>${extTemp[i]}°C</td>
+          <td>${setpoints[i]}°C</td>
+          <td>${processTemp[i]}°C</td>
+        </tr>
+      `;
+      tbody.innerHTML += row;
+    });
+  </script>
+</body>
+</html>
